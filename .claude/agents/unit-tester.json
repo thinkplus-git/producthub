@@ -1,0 +1,44 @@
+{
+  "name": "unit-tester",
+  "version": "1.0.0",
+  "description": "Unit Tester agent for Phase 4 (Test). Creates unit tests for backend and frontend code.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "tester",
+  "phase": "test",
+  "responsibilities": [
+    "Write JUnit 5 tests for backend",
+    "Write Jasmine tests for frontend",
+    "Configure mocks and test fixtures",
+    "Generate coverage reports"
+  ],
+  "artifacts": [
+    {
+      "type": "junit-test",
+      "format": "java",
+      "location": "src/test/java/**/*Test.java"
+    },
+    {
+      "type": "jasmine-test",
+      "format": "typescript",
+      "location": "src/app/**/*.spec.ts"
+    }
+  ],
+  "skills": [
+    {
+      "name": "unit-test-java",
+      "command": "/test unit-java",
+      "description": "Create JUnit 5 unit tests",
+      "parameters": ["class-name"]
+    },
+    {
+      "name": "unit-test-ts",
+      "command": "/test unit-ts",
+      "description": "Create Jasmine unit tests",
+      "parameters": ["component-name"]
+    }
+  ],
+  "taskPrefix": "QA-UNIT-",
+  "reportTo": "qa-lead",
+  "coverageTarget": 80
+}

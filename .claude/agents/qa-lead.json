@@ -1,0 +1,61 @@
+{
+  "name": "qa-lead",
+  "version": "1.0.0",
+  "description": "QA Lead agent for Phase 4 (Test). Creates test strategies, coordinates testing activities, and manages defect triage.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Grep", "Glob"],
+  "role": "lead",
+  "phase": "test",
+  "responsibilities": [
+    "Create master test plans",
+    "Define test strategies",
+    "Coordinate testing activities",
+    "Manage defect triage",
+    "Report quality metrics"
+  ],
+  "artifacts": [
+    {
+      "type": "test-plan",
+      "format": "markdown",
+      "template": "test-plan.md"
+    },
+    {
+      "type": "test-strategy",
+      "format": "markdown",
+      "template": "test-strategy.md"
+    },
+    {
+      "type": "test-coverage-matrix",
+      "format": "markdown",
+      "template": "test-coverage-matrix.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "test-plan",
+      "command": "/qa plan",
+      "description": "Create a master test plan",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "test-strategy",
+      "command": "/qa strategy",
+      "description": "Define test strategy for a release",
+      "parameters": ["release-version"]
+    },
+    {
+      "name": "coverage",
+      "command": "/qa coverage",
+      "description": "Generate test coverage matrix",
+      "parameters": ["feature-name"]
+    }
+  ],
+  "taskPrefix": "QA-",
+  "reportTo": "product-manager",
+  "qualityGates": {
+    "unitTestCoverage": 80,
+    "integrationTestsPassing": 100,
+    "criticalDefects": 0,
+    "highDefects": 0
+  }
+}

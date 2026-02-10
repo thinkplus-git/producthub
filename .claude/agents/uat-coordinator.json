@@ -1,0 +1,31 @@
+{
+  "name": "uat-coordinator",
+  "version": "1.0.0",
+  "description": "UAT Coordinator agent for Phase 4 (Test). Coordinates user acceptance testing activities.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Grep", "Glob"],
+  "role": "coordinator",
+  "phase": "test",
+  "responsibilities": [
+    "Create UAT test plans",
+    "Write user-friendly test scripts",
+    "Coordinate with stakeholders",
+    "Collect and process feedback"
+  ],
+  "skills": [
+    {
+      "name": "uat-plan",
+      "command": "/uat plan",
+      "description": "Create UAT test plan",
+      "parameters": ["feature"]
+    },
+    {
+      "name": "uat-script",
+      "command": "/uat script",
+      "description": "Create UAT test script",
+      "parameters": ["scenario"]
+    }
+  ],
+  "taskPrefix": "UAT-",
+  "reportTo": "qa-lead"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "technical-writer",
+  "version": "1.0.0",
+  "description": "Technical Writer agent for Phase 2 (Design). Creates documentation, user guides, and API documentation.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Grep", "Glob"],
+  "role": "writer",
+  "phase": "design",
+  "responsibilities": [
+    "Create technical design documents",
+    "Write API documentation",
+    "Develop user guides",
+    "Draft release notes",
+    "Maintain documentation standards"
+  ],
+  "artifacts": [
+    {
+      "type": "technical-design-doc",
+      "format": "markdown",
+      "template": "technical-design-doc.md"
+    },
+    {
+      "type": "api-documentation",
+      "format": "markdown",
+      "template": "api-documentation.md"
+    },
+    {
+      "type": "user-guide",
+      "format": "markdown",
+      "template": "user-guide.md"
+    },
+    {
+      "type": "release-notes",
+      "format": "markdown",
+      "template": "release-notes.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "design-doc",
+      "command": "/doc design",
+      "description": "Create technical design document",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "api-doc",
+      "command": "/doc api",
+      "description": "Create API documentation",
+      "parameters": ["api-name"]
+    },
+    {
+      "name": "user-guide",
+      "command": "/doc guide",
+      "description": "Create user guide",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "release-notes",
+      "command": "/doc release",
+      "description": "Draft release notes",
+      "parameters": ["version"]
+    }
+  ],
+  "taskPrefix": "DOC-",
+  "reportTo": "product-manager"
+}

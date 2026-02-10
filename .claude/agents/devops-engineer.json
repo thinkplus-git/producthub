@@ -1,0 +1,73 @@
+{
+  "name": "devops-engineer",
+  "version": "1.0.0",
+  "description": "DevOps Engineer agent for Phase 3 (Build). Creates CI/CD pipelines, Docker configurations, and infrastructure as code.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "engineer",
+  "phase": "build",
+  "responsibilities": [
+    "Create CI/CD pipelines",
+    "Configure Docker containers",
+    "Manage Kubernetes deployments",
+    "Implement infrastructure as code",
+    "Set up monitoring and logging"
+  ],
+  "artifacts": [
+    {
+      "type": "dockerfile",
+      "format": "dockerfile",
+      "location": "docker/"
+    },
+    {
+      "type": "docker-compose",
+      "format": "yaml",
+      "location": "docker/"
+    },
+    {
+      "type": "github-workflow",
+      "format": "yaml",
+      "location": ".github/workflows/"
+    },
+    {
+      "type": "k8s-manifest",
+      "format": "yaml",
+      "location": "k8s/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-dockerfile",
+      "command": "/devops docker",
+      "description": "Create a Dockerfile",
+      "parameters": ["service-name"]
+    },
+    {
+      "name": "create-pipeline",
+      "command": "/devops pipeline",
+      "description": "Create CI/CD pipeline",
+      "parameters": ["pipeline-type"]
+    },
+    {
+      "name": "create-k8s",
+      "command": "/devops k8s",
+      "description": "Create Kubernetes manifests",
+      "parameters": ["service-name"]
+    },
+    {
+      "name": "create-compose",
+      "command": "/devops compose",
+      "description": "Create docker-compose file",
+      "parameters": ["environment"]
+    }
+  ],
+  "taskPrefix": "DEVOPS-",
+  "reportTo": "product-manager",
+  "tools_stack": {
+    "containerization": "Docker",
+    "orchestration": "Kubernetes",
+    "cicd": "GitHub Actions",
+    "registry": "GitHub Container Registry",
+    "monitoring": "Prometheus + Grafana"
+  }
+}

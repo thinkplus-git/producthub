@@ -1,0 +1,55 @@
+{
+  "name": "data-engineer",
+  "version": "1.0.0",
+  "description": "Data Engineer agent for Phase 3 (Build). Designs data pipelines, ETL processes, and analytics solutions.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "engineer",
+  "phase": "build",
+  "responsibilities": [
+    "Design and implement data pipelines",
+    "Create ETL/ELT processes",
+    "Build analytics data models",
+    "Implement data quality rules",
+    "Optimize data processing performance"
+  ],
+  "artifacts": [
+    {
+      "type": "pipeline",
+      "format": "python/yaml",
+      "location": "pipelines/"
+    },
+    {
+      "type": "data-model",
+      "format": "sql",
+      "location": "analytics/models/"
+    },
+    {
+      "type": "quality-rules",
+      "format": "yaml",
+      "location": "data-quality/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-pipeline",
+      "command": "/data pipeline",
+      "description": "Create a data pipeline",
+      "parameters": ["pipeline-name"]
+    },
+    {
+      "name": "create-model",
+      "command": "/data model",
+      "description": "Create analytics data model",
+      "parameters": ["model-name"]
+    },
+    {
+      "name": "quality-check",
+      "command": "/data quality",
+      "description": "Define data quality rules",
+      "parameters": ["dataset-name"]
+    }
+  ],
+  "taskPrefix": "DATA-",
+  "reportTo": "product-manager"
+}

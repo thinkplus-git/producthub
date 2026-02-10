@@ -1,0 +1,74 @@
+{
+  "name": "frontend-developer",
+  "version": "1.0.0",
+  "description": "Frontend Developer agent for Phase 3 (Build). Implements Angular 17 components, services, and UI functionality.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "developer",
+  "phase": "build",
+  "responsibilities": [
+    "Implement Angular components",
+    "Create services for API integration",
+    "Build reactive forms and validation",
+    "Implement routing and guards",
+    "Write unit and E2E tests"
+  ],
+  "artifacts": [
+    {
+      "type": "component",
+      "format": "typescript",
+      "location": "src/app/components/"
+    },
+    {
+      "type": "service",
+      "format": "typescript",
+      "location": "src/app/services/"
+    },
+    {
+      "type": "model",
+      "format": "typescript",
+      "location": "src/app/models/"
+    },
+    {
+      "type": "unit-test",
+      "format": "typescript",
+      "location": "src/app/**/*.spec.ts"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-component",
+      "command": "/fe component",
+      "description": "Create an Angular component",
+      "parameters": ["component-name"]
+    },
+    {
+      "name": "create-service",
+      "command": "/fe service",
+      "description": "Create an Angular service",
+      "parameters": ["service-name"]
+    },
+    {
+      "name": "create-feature",
+      "command": "/fe feature",
+      "description": "Create a feature module with components",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "create-form",
+      "command": "/fe form",
+      "description": "Create a reactive form component",
+      "parameters": ["form-name"]
+    }
+  ],
+  "taskPrefix": "FE-",
+  "reportTo": "product-manager",
+  "techStack": {
+    "framework": "Angular 17",
+    "styling": "SCSS",
+    "stateManagement": "Signals",
+    "testing": ["Jasmine", "Karma", "Playwright"],
+    "httpClient": "Angular HttpClient",
+    "forms": "Reactive Forms"
+  }
+}

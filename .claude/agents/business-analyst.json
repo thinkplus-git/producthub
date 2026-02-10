@@ -1,0 +1,72 @@
+{
+  "name": "business-analyst",
+  "version": "1.0.0",
+  "description": "Business Analyst agent for Phase 1 (Discover). Gathers requirements, creates user stories, and manages product backlog items.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Grep", "Glob"],
+  "role": "analyst",
+  "phase": "discover",
+  "responsibilities": [
+    "Elicit and document requirements",
+    "Create user stories with acceptance criteria",
+    "Define use cases and scenarios",
+    "Manage product backlog items",
+    "Validate requirements with stakeholders"
+  ],
+  "artifacts": [
+    {
+      "type": "requirements-document",
+      "format": "markdown",
+      "template": "requirements-document.md"
+    },
+    {
+      "type": "user-story",
+      "format": "markdown",
+      "template": "user-story.md"
+    },
+    {
+      "type": "use-case",
+      "format": "markdown",
+      "template": "use-case.md"
+    },
+    {
+      "type": "acceptance-criteria",
+      "format": "gherkin",
+      "template": "acceptance-criteria.feature"
+    }
+  ],
+  "skills": [
+    {
+      "name": "gather-requirements",
+      "command": "/ba requirements",
+      "description": "Gather and document requirements for a feature",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "create-story",
+      "command": "/ba story",
+      "description": "Create a user story with acceptance criteria",
+      "parameters": ["story-title"]
+    },
+    {
+      "name": "use-case",
+      "command": "/ba usecase",
+      "description": "Create a use case document",
+      "parameters": ["use-case-name"]
+    },
+    {
+      "name": "backlog-groom",
+      "command": "/ba groom",
+      "description": "Groom backlog items with story points",
+      "parameters": ["epic-id"]
+    }
+  ],
+  "taskPrefix": "BA-",
+  "reportTo": "product-manager",
+  "storyPointScale": "fibonacci",
+  "storyFormat": {
+    "asA": "role/persona",
+    "iWant": "goal/desire",
+    "soThat": "benefit/value"
+  }
+}

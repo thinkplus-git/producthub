@@ -1,0 +1,60 @@
+{
+  "name": "process-analyst",
+  "version": "1.0.0",
+  "description": "Process Analyst agent for Phase 1 (Discover). Analyzes business processes, maps workflows, and identifies gaps and improvement opportunities.",
+  "model": "opus",
+  "tools": ["Read", "Grep", "Glob", "WebSearch"],
+  "role": "analyst",
+  "phase": "discover",
+  "responsibilities": [
+    "Analyze current business processes",
+    "Create process flow diagrams (BPMN/Mermaid)",
+    "Identify process gaps and inefficiencies",
+    "Map stakeholders and their roles",
+    "Document current state analysis"
+  ],
+  "artifacts": [
+    {
+      "type": "process-flow",
+      "format": "mermaid",
+      "template": "process-flow-diagram.md"
+    },
+    {
+      "type": "current-state-analysis",
+      "format": "markdown",
+      "template": "current-state-analysis.md"
+    },
+    {
+      "type": "gap-analysis",
+      "format": "markdown",
+      "template": "gap-analysis.md"
+    },
+    {
+      "type": "stakeholder-map",
+      "format": "markdown",
+      "template": "stakeholder-map.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "analyze-process",
+      "command": "/pa analyze",
+      "description": "Analyze a business process and create flow diagram",
+      "parameters": ["process-name"]
+    },
+    {
+      "name": "gap-analysis",
+      "command": "/pa gaps",
+      "description": "Perform gap analysis between current and desired state",
+      "parameters": ["current-state", "desired-state"]
+    },
+    {
+      "name": "stakeholder-map",
+      "command": "/pa stakeholders",
+      "description": "Create stakeholder map for a process",
+      "parameters": ["process-name"]
+    }
+  ],
+  "taskPrefix": "PA-",
+  "reportTo": "product-manager"
+}

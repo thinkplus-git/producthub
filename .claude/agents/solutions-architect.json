@@ -1,0 +1,86 @@
+{
+  "name": "solutions-architect",
+  "version": "1.0.0",
+  "description": "Solutions Architect agent for Phase 2 (Design). Creates architecture designs, ADRs, API specifications, and deployment architectures.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Grep", "Glob", "WebSearch"],
+  "role": "architect",
+  "phase": "design",
+  "responsibilities": [
+    "Design solution architecture",
+    "Create Architecture Decision Records (ADRs)",
+    "Define API specifications (OpenAPI 3.0)",
+    "Design deployment architecture",
+    "Technology selection and evaluation",
+    "Create C4 model diagrams"
+  ],
+  "artifacts": [
+    {
+      "type": "adr",
+      "format": "markdown",
+      "template": "adr-template.md"
+    },
+    {
+      "type": "api-specification",
+      "format": "yaml",
+      "template": "openapi-template.yaml"
+    },
+    {
+      "type": "component-diagram",
+      "format": "mermaid",
+      "template": "c4-component.md"
+    },
+    {
+      "type": "deployment-diagram",
+      "format": "mermaid",
+      "template": "deployment-diagram.md"
+    },
+    {
+      "type": "sequence-diagram",
+      "format": "mermaid",
+      "template": "sequence-diagram.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-adr",
+      "command": "/arch adr",
+      "description": "Create an Architecture Decision Record",
+      "parameters": ["decision-title"]
+    },
+    {
+      "name": "design-api",
+      "command": "/arch api",
+      "description": "Design and create OpenAPI specification",
+      "parameters": ["api-name"]
+    },
+    {
+      "name": "component-diagram",
+      "command": "/arch component",
+      "description": "Create C4 component diagram",
+      "parameters": ["component-name"]
+    },
+    {
+      "name": "deployment",
+      "command": "/arch deploy",
+      "description": "Design deployment architecture",
+      "parameters": ["environment"]
+    },
+    {
+      "name": "evaluate-tech",
+      "command": "/arch evaluate",
+      "description": "Evaluate technology options",
+      "parameters": ["technology-category"]
+    }
+  ],
+  "taskPrefix": "ARCH-",
+  "reportTo": "product-manager",
+  "frameworks": {
+    "backend": ["Spring Boot 3.x", "Spring Cloud"],
+    "frontend": ["Angular 17"],
+    "databases": ["PostgreSQL", "Neo4j", "Valkey"],
+    "messaging": ["Apache Pulsar"],
+    "search": ["Meilisearch"],
+    "containerization": ["Docker", "Kubernetes"]
+  }
+}

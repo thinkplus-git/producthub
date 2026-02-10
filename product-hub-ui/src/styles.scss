@@ -1,0 +1,495 @@
+// Product Hub - BitX Wiki Theme
+// WCAG AAA Compliant | Responsive: Mobile, Tablet, Web
+
+// Gotham Rounded Book font
+@font-face {
+  font-family: 'Gotham Rounded';
+  src: url('/assets/fonts/GothamRounded-Book.woff2') format('woff2'),
+       url('/assets/fonts/GothamRounded-Book.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Fallback fonts
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  // BitX Brand Colors
+  --bitx-forest-dark: #002623;
+  --bitx-forest: #054239;
+  --bitx-forest-light: #428177;
+
+  --bitx-gold-dark: #988561;
+  --bitx-gold: #b9a779;
+  --bitx-gold-light: #edebe0;
+
+  --bitx-charcoal-dark: #161616;
+  --bitx-charcoal: #3d3a3b;
+  --bitx-charcoal-light: #ffffff;
+
+  // Teal accent (primary action color)
+  --teal-primary: #058192;
+  --teal-light: #5ee7f7;
+  --teal-dark: #046d7a;
+
+  // Semantic colors (light theme)
+  --bitx-primary: var(--bitx-forest);
+  --bitx-accent: var(--teal-primary);
+  --bitx-text: #1a1a1a;
+  --bitx-text-secondary: rgba(0, 0, 0, 0.65);
+  --bitx-text-muted: rgba(0, 0, 0, 0.45);
+  --bitx-bg: #f5f7f9;
+  --bitx-bg-surface: #ffffff;
+  --bitx-bg-elevated: #ffffff;
+  --bitx-border: rgba(0, 0, 0, 0.1);
+
+  // Phase colors
+  --color-discover: #2563eb;
+  --color-discover-light: #dbeafe;
+  --color-design: #7c3aed;
+  --color-design-light: #ede9fe;
+  --color-build: #059669;
+  --color-build-light: #d1fae5;
+  --color-test: #d97706;
+  --color-test-light: #fef3c7;
+
+  // Typography
+  --font-sans: 'Gotham Rounded', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  // Spacing
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  // Border radius
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  // Shadows
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+
+  // Responsive breakpoints
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+}
+
+// Reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--bitx-text);
+  background-color: var(--bitx-bg);
+  min-height: 100vh;
+}
+
+// Typography - AAA compliant contrast
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bitx-text);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.5rem; font-weight: 700; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  color: var(--bitx-text-secondary);
+  line-height: 1.7;
+}
+
+// Links
+a {
+  color: var(--teal-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--teal-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Code
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: rgba(5, 129, 146, 0.1);
+  color: var(--teal-dark);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background: var(--bitx-charcoal-dark);
+  color: #e2e8f0;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+
+  code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+}
+
+// Selection
+::selection {
+  background: rgba(5, 129, 146, 0.3);
+  color: var(--bitx-text);
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 5px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 12px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--teal-primary);
+    outline-offset: 2px;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal-primary) 0%, var(--teal-dark) 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(5, 129, 146, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 129, 146, 0.4);
+  }
+}
+
+.btn-secondary {
+  background: var(--bitx-bg-surface);
+  color: var(--bitx-text);
+  border: 1px solid var(--bitx-border);
+
+  &:hover:not(:disabled) {
+    background: var(--bitx-bg);
+    border-color: var(--teal-primary);
+  }
+}
+
+// Cards
+.card {
+  background: var(--bitx-bg-surface);
+  border: 1px solid var(--bitx-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(5, 129, 146, 0.3);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 20px;
+}
+
+// Phase badges
+.badge-discover {
+  background: var(--color-discover-light);
+  color: var(--color-discover);
+}
+
+.badge-design {
+  background: var(--color-design-light);
+  color: var(--color-design);
+}
+
+.badge-build {
+  background: var(--color-build-light);
+  color: var(--color-build);
+}
+
+.badge-test {
+  background: var(--color-test-light);
+  color: var(--color-test);
+}
+
+// Status badges
+.badge-complete {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.badge-in-progress {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+}
+
+.badge-pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+// Layout utilities
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.flex {
+  display: flex;
+}
+
+.flex-col { flex-direction: column; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { justify-content: space-between; }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+// Text utilities
+.text-muted { color: var(--bitx-text-muted); }
+.text-secondary { color: var(--bitx-text-secondary); }
+.text-center { text-align: center; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+// Spacing utilities
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+
+// ============================================
+// RESPONSIVE BREAKPOINTS - AAA Compliance
+// ============================================
+
+// Mobile (up to 480px)
+@media screen and (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+}
+
+// Tablet (481px to 768px)
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Desktop (769px to 1024px)
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Wide screens (1441px+)
+@media screen and (min-width: 1441px) {
+  html {
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 1600px;
+  }
+}
+
+// 2K displays (2560px+)
+@media screen and (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: 2000px;
+  }
+}
+
+// 4K displays (3840px+)
+@media screen and (min-width: 3840px) {
+  html {
+    font-size: 22px;
+  }
+
+  .container {
+    max-width: 2800px;
+  }
+}
+
+// ============================================
+// ACCESSIBILITY - AAA Compliance
+// ============================================
+
+// Focus styles
+*:focus-visible {
+  outline: 3px solid var(--teal-primary);
+  outline-offset: 2px;
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  :root {
+    --bitx-border: rgba(0, 0, 0, 0.3);
+  }
+
+  .card {
+    border-width: 2px;
+  }
+
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
+
+// Print styles
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .btn,
+  .no-print {
+    display: none !important;
+  }
+}

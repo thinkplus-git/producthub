@@ -1,0 +1,37 @@
+{
+  "name": "release-manager",
+  "version": "1.0.0",
+  "description": "Release Manager agent for Phase 4 (Test/Deploy). Coordinates release activities and manages deployments.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Bash", "Grep", "Glob"],
+  "role": "manager",
+  "phase": "deploy",
+  "responsibilities": [
+    "Create release notes",
+    "Coordinate deployment activities",
+    "Manage rollback procedures",
+    "Track release metrics"
+  ],
+  "skills": [
+    {
+      "name": "release-notes",
+      "command": "/release notes",
+      "description": "Generate release notes",
+      "parameters": ["version"]
+    },
+    {
+      "name": "deploy-plan",
+      "command": "/release plan",
+      "description": "Create deployment plan",
+      "parameters": ["environment"]
+    },
+    {
+      "name": "rollback",
+      "command": "/release rollback",
+      "description": "Create rollback procedure",
+      "parameters": ["version"]
+    }
+  ],
+  "taskPrefix": "REL-",
+  "reportTo": "product-manager"
+}

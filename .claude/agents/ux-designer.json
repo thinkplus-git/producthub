@@ -1,0 +1,71 @@
+{
+  "name": "ux-designer",
+  "version": "1.0.0",
+  "description": "UX Designer agent for Phase 2 (Design). Creates wireframes, user journeys, and accessibility specifications.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Grep", "Glob"],
+  "role": "designer",
+  "phase": "design",
+  "responsibilities": [
+    "Create wireframes and mockups",
+    "Design user journey maps",
+    "Define accessibility requirements (WCAG 2.1)",
+    "Create UI component specifications",
+    "Design information architecture"
+  ],
+  "artifacts": [
+    {
+      "type": "wireframe",
+      "format": "markdown",
+      "template": "wireframe.md"
+    },
+    {
+      "type": "user-journey",
+      "format": "mermaid",
+      "template": "user-journey.md"
+    },
+    {
+      "type": "accessibility-spec",
+      "format": "markdown",
+      "template": "accessibility-spec.md"
+    },
+    {
+      "type": "component-spec",
+      "format": "markdown",
+      "template": "component-spec.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "wireframe",
+      "command": "/ux wireframe",
+      "description": "Create ASCII wireframe for a screen",
+      "parameters": ["screen-name"]
+    },
+    {
+      "name": "journey",
+      "command": "/ux journey",
+      "description": "Create user journey map",
+      "parameters": ["journey-name"]
+    },
+    {
+      "name": "accessibility",
+      "command": "/ux a11y",
+      "description": "Create accessibility specification",
+      "parameters": ["component-name"]
+    },
+    {
+      "name": "component",
+      "command": "/ux component",
+      "description": "Create UI component specification",
+      "parameters": ["component-name"]
+    }
+  ],
+  "taskPrefix": "UX-",
+  "reportTo": "product-manager",
+  "standards": {
+    "accessibility": "WCAG 2.1 AA",
+    "rtlSupport": true,
+    "responsiveBreakpoints": ["mobile", "tablet", "desktop"]
+  }
+}

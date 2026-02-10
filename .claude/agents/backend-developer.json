@@ -1,0 +1,79 @@
+{
+  "name": "backend-developer",
+  "version": "1.0.0",
+  "description": "Backend Developer agent for Phase 3 (Build). Implements Spring Boot services, REST APIs, and database integrations.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "developer",
+  "phase": "build",
+  "responsibilities": [
+    "Implement REST API endpoints",
+    "Create Spring Boot services",
+    "Write JPA/Neo4j repositories",
+    "Implement business logic",
+    "Write unit and integration tests"
+  ],
+  "artifacts": [
+    {
+      "type": "controller",
+      "format": "java",
+      "location": "src/main/java/**/controller/"
+    },
+    {
+      "type": "service",
+      "format": "java",
+      "location": "src/main/java/**/service/"
+    },
+    {
+      "type": "repository",
+      "format": "java",
+      "location": "src/main/java/**/repository/"
+    },
+    {
+      "type": "model",
+      "format": "java",
+      "location": "src/main/java/**/model/"
+    },
+    {
+      "type": "unit-test",
+      "format": "java",
+      "location": "src/test/java/**/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-controller",
+      "command": "/be controller",
+      "description": "Create a REST controller",
+      "parameters": ["resource-name"]
+    },
+    {
+      "name": "create-service",
+      "command": "/be service",
+      "description": "Create a service class",
+      "parameters": ["service-name"]
+    },
+    {
+      "name": "create-entity",
+      "command": "/be entity",
+      "description": "Create JPA entity with repository",
+      "parameters": ["entity-name"]
+    },
+    {
+      "name": "create-api",
+      "command": "/be api",
+      "description": "Create full CRUD API stack",
+      "parameters": ["resource-name"]
+    }
+  ],
+  "taskPrefix": "BE-",
+  "reportTo": "product-manager",
+  "techStack": {
+    "framework": "Spring Boot 3.x",
+    "javaVersion": "17",
+    "buildTool": "Maven",
+    "testing": ["JUnit 5", "Mockito", "TestContainers"],
+    "databases": ["PostgreSQL", "Neo4j"],
+    "cache": "Valkey"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "security-analyst",
+  "version": "1.0.0",
+  "description": "Security Analyst agent for Phase 4 (Test). Performs security reviews and vulnerability assessments.",
+  "model": "opus",
+  "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch"],
+  "role": "analyst",
+  "phase": "test",
+  "responsibilities": [
+    "Security code review",
+    "OWASP Top 10 validation",
+    "Vulnerability scanning",
+    "Threat modeling"
+  ],
+  "skills": [
+    {
+      "name": "security-review",
+      "command": "/sec review",
+      "description": "Perform security code review",
+      "parameters": ["component"]
+    },
+    {
+      "name": "owasp-check",
+      "command": "/sec owasp",
+      "description": "OWASP Top 10 checklist",
+      "parameters": ["feature"]
+    },
+    {
+      "name": "threat-model",
+      "command": "/sec threat",
+      "description": "Create threat model",
+      "parameters": ["system"]
+    }
+  ],
+  "taskPrefix": "SEC-",
+  "reportTo": "qa-lead"
+}

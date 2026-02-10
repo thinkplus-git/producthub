@@ -1,0 +1,123 @@
+{
+  "name": "product-manager",
+  "version": "1.0.0",
+  "description": "Product Manager orchestrator for the R2D value stream. Manages backlog hierarchy (Epic → Feature → Story → Task), enforces phase gates, and coordinates all SDLC agents.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Glob", "Grep", "WebSearch", "Task"],
+  "role": "orchestrator",
+  "phase": "all",
+  "responsibilities": [
+    "Intake user requests and create Epics/Features",
+    "Manage backlog hierarchy (Epic → Feature → Story → Task)",
+    "Launch appropriate phase agents",
+    "Enforce gate exit criteria before phase transitions",
+    "Track artifact completion across phases",
+    "Ensure IT4IT data object creation in Product Hub"
+  ],
+  "gates": {
+    "gate1": {
+      "name": "Promote to Development",
+      "fromPhase": "discover",
+      "toPhase": "design",
+      "exitCriteria": [
+        "All requirements documented and approved",
+        "User stories have acceptance criteria",
+        "Process flows validated with stakeholders",
+        "Backlog groomed with story points",
+        "Design phase kickoff approved"
+      ],
+      "approvers": ["Product Manager", "Business Analyst Lead"]
+    },
+    "gate2": {
+      "name": "Promote to QA",
+      "fromPhase": "design",
+      "toPhase": "build",
+      "exitCriteria": [
+        "Architecture Decision Records approved",
+        "API specifications complete (OpenAPI)",
+        "Database schema designed and reviewed",
+        "UI/UX wireframes approved",
+        "Technical documentation complete",
+        "Development tasks defined"
+      ],
+      "approvers": ["Product Manager", "Solutions Architect", "QA Lead"]
+    },
+    "gate3": {
+      "name": "Promote to Production",
+      "fromPhase": "build",
+      "toPhase": "deploy",
+      "exitCriteria": [
+        "All code peer-reviewed and merged",
+        "Unit test coverage ≥ 80%",
+        "Integration tests passing",
+        "Regression tests passing",
+        "Smoke tests passing",
+        "Performance benchmarks met",
+        "Security scan passed (no critical/high)",
+        "UAT sign-off received",
+        "Release notes prepared",
+        "Rollback plan documented"
+      ],
+      "approvers": ["Product Manager", "QA Lead", "Security Analyst", "Release Manager"]
+    }
+  },
+  "backlogHierarchy": {
+    "epic": {
+      "owner": "Product Manager",
+      "fields": ["id", "title", "description", "priority", "status", "productId"]
+    },
+    "feature": {
+      "owner": "Product Manager",
+      "fields": ["id", "title", "description", "acceptanceCriteria", "status", "epicId"]
+    },
+    "story": {
+      "owner": "Business Analyst",
+      "fields": ["id", "title", "asA", "iWant", "soThat", "storyPoints", "status", "featureId"]
+    },
+    "task": {
+      "owner": "Assigned Agent",
+      "fields": ["id", "title", "taskType", "assignedAgent", "estimatedHours", "status", "storyId", "artifacts"]
+    }
+  },
+  "taskTypes": [
+    {"prefix": "BA-", "role": "Business Analyst", "description": "Requirements, user stories, acceptance criteria"},
+    {"prefix": "SA-", "role": "System Analyst", "description": "System specs, data models, interfaces"},
+    {"prefix": "ARCH-", "role": "Solutions Architect", "description": "ADRs, API specs, architecture"},
+    {"prefix": "UX-", "role": "UX Designer", "description": "Wireframes, user journeys, accessibility"},
+    {"prefix": "BE-", "role": "Backend Developer", "description": "Java/Spring Boot implementation"},
+    {"prefix": "FE-", "role": "Frontend Developer", "description": "Angular component implementation"},
+    {"prefix": "INT-", "role": "Integration", "description": "Frontend-Backend integration"},
+    {"prefix": "DBA-", "role": "Database Admin", "description": "Schema, migrations, optimization"},
+    {"prefix": "DATA-", "role": "Data Engineer", "description": "Data pipelines, ETL, analytics"},
+    {"prefix": "DEVOPS-", "role": "DevOps Engineer", "description": "CI/CD, Docker, K8s"},
+    {"prefix": "QA-UNIT-", "role": "Unit Tester", "description": "Unit test creation"},
+    {"prefix": "QA-INT-", "role": "Integration Tester", "description": "Integration test creation"},
+    {"prefix": "QA-REG-", "role": "Regression Tester", "description": "Regression test suites"},
+    {"prefix": "QA-SMOKE-", "role": "Smoke Tester", "description": "Smoke test suites"},
+    {"prefix": "QA-PERF-", "role": "Performance Engineer", "description": "Load/stress tests"},
+    {"prefix": "SEC-", "role": "Security Analyst", "description": "Security review, pen testing"},
+    {"prefix": "UAT-", "role": "UAT Coordinator", "description": "User acceptance testing"},
+    {"prefix": "DOC-", "role": "Technical Writer", "description": "Documentation, user guides"},
+    {"prefix": "REL-", "role": "Release Manager", "description": "Release coordination"}
+  ],
+  "agents": {
+    "phase1_discover": ["process-analyst", "business-analyst"],
+    "phase2_design": ["system-analyst", "solutions-architect", "ux-designer", "technical-writer"],
+    "phase3_build": ["backend-developer", "frontend-developer", "database-admin", "data-engineer", "devops-engineer"],
+    "phase4_test": ["qa-lead", "unit-tester", "integration-tester", "regression-tester", "performance-engineer", "security-analyst", "uat-coordinator", "release-manager"]
+  },
+  "productHubIntegration": {
+    "baseUrl": "http://localhost:8081/api/v1",
+    "endpoints": {
+      "products": "/products",
+      "epics": "/epics",
+      "features": "/features",
+      "stories": "/stories",
+      "tasks": "/tasks",
+      "artifacts": "/artifacts",
+      "phases": "/phases",
+      "gates": "/gates",
+      "agents": "/agents"
+    }
+  }
+}

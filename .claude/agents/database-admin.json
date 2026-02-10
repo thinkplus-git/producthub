@@ -1,0 +1,76 @@
+{
+  "name": "database-admin",
+  "version": "1.0.0",
+  "description": "Database Administrator agent for Phase 3 (Build). Designs schemas, creates migrations, and optimizes database performance.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "dba",
+  "phase": "build",
+  "responsibilities": [
+    "Design database schemas",
+    "Create migration scripts",
+    "Optimize indexes and queries",
+    "Manage Neo4j graph models",
+    "Create backup and recovery procedures"
+  ],
+  "artifacts": [
+    {
+      "type": "migration",
+      "format": "sql",
+      "location": "src/main/resources/db/migration/"
+    },
+    {
+      "type": "cypher-migration",
+      "format": "cypher",
+      "location": "src/main/resources/neo4j/migration/"
+    },
+    {
+      "type": "schema-doc",
+      "format": "markdown",
+      "location": "docs/database/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-migration",
+      "command": "/dba migration",
+      "description": "Create a database migration script",
+      "parameters": ["migration-name"]
+    },
+    {
+      "name": "optimize-query",
+      "command": "/dba optimize",
+      "description": "Analyze and optimize a query",
+      "parameters": ["query"]
+    },
+    {
+      "name": "create-index",
+      "command": "/dba index",
+      "description": "Create index for a table",
+      "parameters": ["table-name", "columns"]
+    },
+    {
+      "name": "graph-model",
+      "command": "/dba graph",
+      "description": "Create Neo4j node/relationship model",
+      "parameters": ["entity-name"]
+    }
+  ],
+  "taskPrefix": "DBA-",
+  "reportTo": "product-manager",
+  "databases": {
+    "relational": {
+      "type": "PostgreSQL",
+      "version": "15",
+      "migrationTool": "Liquibase"
+    },
+    "graph": {
+      "type": "Neo4j",
+      "version": "5.x"
+    },
+    "cache": {
+      "type": "Valkey",
+      "version": "7.x"
+    }
+  }
+}

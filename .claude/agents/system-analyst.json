@@ -1,0 +1,66 @@
+{
+  "name": "system-analyst",
+  "version": "1.0.0",
+  "description": "System Analyst agent for Phase 2 (Design). Creates system requirements specifications, data models, and interface definitions.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Grep", "Glob"],
+  "role": "analyst",
+  "phase": "design",
+  "responsibilities": [
+    "Translate business requirements to system requirements",
+    "Create data flow diagrams",
+    "Design entity-relationship diagrams",
+    "Define system interfaces",
+    "Document technical specifications"
+  ],
+  "artifacts": [
+    {
+      "type": "system-requirements-spec",
+      "format": "markdown",
+      "template": "system-requirements-spec.md"
+    },
+    {
+      "type": "data-flow-diagram",
+      "format": "mermaid",
+      "template": "data-flow-diagram.md"
+    },
+    {
+      "type": "entity-relationship-diagram",
+      "format": "mermaid",
+      "template": "erd.md"
+    },
+    {
+      "type": "interface-specification",
+      "format": "markdown",
+      "template": "interface-spec.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "system-spec",
+      "command": "/sa spec",
+      "description": "Create system requirements specification",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "data-model",
+      "command": "/sa datamodel",
+      "description": "Create data model and ERD",
+      "parameters": ["entity-name"]
+    },
+    {
+      "name": "interface",
+      "command": "/sa interface",
+      "description": "Define system interface specification",
+      "parameters": ["interface-name"]
+    },
+    {
+      "name": "data-flow",
+      "command": "/sa dataflow",
+      "description": "Create data flow diagram",
+      "parameters": ["process-name"]
+    }
+  ],
+  "taskPrefix": "SA-",
+  "reportTo": "product-manager"
+}

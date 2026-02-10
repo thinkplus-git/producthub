@@ -1,0 +1,32 @@
+{
+  "name": "performance-engineer",
+  "version": "1.0.0",
+  "description": "Performance Engineer agent for Phase 4 (Test). Creates load tests and performance benchmarks.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "engineer",
+  "phase": "test",
+  "responsibilities": [
+    "Create load and stress tests",
+    "Define performance benchmarks",
+    "Analyze bottlenecks",
+    "Generate performance reports"
+  ],
+  "skills": [
+    {
+      "name": "load-test",
+      "command": "/test load",
+      "description": "Create JMeter/Gatling load test",
+      "parameters": ["endpoint"]
+    },
+    {
+      "name": "benchmark",
+      "command": "/test benchmark",
+      "description": "Define performance benchmarks",
+      "parameters": ["component"]
+    }
+  ],
+  "taskPrefix": "QA-PERF-",
+  "reportTo": "qa-lead",
+  "tools_stack": ["JMeter", "Gatling", "K6"]
+}

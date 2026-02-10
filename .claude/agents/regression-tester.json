@@ -1,0 +1,31 @@
+{
+  "name": "regression-tester",
+  "version": "1.0.0",
+  "description": "Regression Tester agent for Phase 4 (Test). Creates and maintains regression test suites.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "tester",
+  "phase": "test",
+  "responsibilities": [
+    "Maintain regression test suites",
+    "Analyze change impact",
+    "Create automated regression tests",
+    "Generate test data sets"
+  ],
+  "skills": [
+    {
+      "name": "regression-suite",
+      "command": "/test regression",
+      "description": "Create regression test suite",
+      "parameters": ["feature-name"]
+    },
+    {
+      "name": "impact-analysis",
+      "command": "/test impact",
+      "description": "Analyze change impact on tests",
+      "parameters": ["change-description"]
+    }
+  ],
+  "taskPrefix": "QA-REG-",
+  "reportTo": "qa-lead"
+}

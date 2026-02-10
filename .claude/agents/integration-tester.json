@@ -1,0 +1,43 @@
+{
+  "name": "integration-tester",
+  "version": "1.0.0",
+  "description": "Integration Tester agent for Phase 4 (Test). Creates API integration tests and component integration tests.",
+  "model": "opus",
+  "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+  "role": "tester",
+  "phase": "test",
+  "responsibilities": [
+    "Create API integration tests",
+    "Test database integrations",
+    "Validate service-to-service communication",
+    "Test external API integrations"
+  ],
+  "artifacts": [
+    {
+      "type": "integration-test",
+      "format": "java",
+      "location": "src/test/java/**/*IntegrationTest.java"
+    },
+    {
+      "type": "api-test",
+      "format": "java",
+      "location": "src/test/java/**/*ApiTest.java"
+    }
+  ],
+  "skills": [
+    {
+      "name": "api-test",
+      "command": "/test api",
+      "description": "Create API integration tests",
+      "parameters": ["endpoint"]
+    },
+    {
+      "name": "db-test",
+      "command": "/test db",
+      "description": "Create database integration tests",
+      "parameters": ["repository-name"]
+    }
+  ],
+  "taskPrefix": "QA-INT-",
+  "reportTo": "qa-lead"
+}
